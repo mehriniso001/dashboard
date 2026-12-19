@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title> Aurora Bistro — Restaurant</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: 'Segoe UI', Tahoma, sans-serif; color: #f3e9d2; background: #1a0f0a; scroll-behavior: smooth; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  input { font-family: inherit; }
+
+  .page { display: none; min-height: 100vh; animation: fade .6s ease; }
+  .page.active { display: flex; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- LANDING ---------- */
+  #landing {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background:
+      linear-gradient(rgba(20,10,5,.78), rgba(20,10,5,.85)),
+      url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    position: relative;
+  }
+  #landing::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 40%, rgba(212,160,72,.18), transparent 60%);
+    pointer-events: none;
+  }
+  .brand {
+    font-family: Georgia, serif;
+    letter-spacing: .4rem;
+    color: #d4a048;
+    font-size: .9rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: Georgia, serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    color: #f8edd3;
+    text-shadow: 0 4px 20px rgba(0,0,0,.6);
+  }
+  .hero-title span { color: #d4a048; font-style: italic; }
+  .hero-desc {
+    max-width: 620px;
+    color: #d8c8a8;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 2.2rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #d4a048, #b07a2a);
+    color: #1a0f0a;
+    font-weight: 700;
+    padding: .95rem 2.4rem;
+    border-radius: 50px;
+    letter-spacing: .15rem;
+    text-transform: uppercase;
+    font-size: .85rem;
+    box-shadow: 0 10px 30px rgba(212,160,72,.35);
+    transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 36px rgba(212,160,72,.55); filter: brightness(1.05); }
+
+  /* ---------- REGISTER ---------- */
+  #register {
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background:
+      linear-gradient(rgba(20,10,5,.88), rgba(20,10,5,.94)),
+      url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  }
+  .form-card {
+    background: rgba(30, 18, 12, .92);
+    border: 1px solid rgba(212,160,72,.25);
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    backdrop-filter: blur(6px);
+  }
+  .form-card h2 {
+    font-family: Georgia, serif;
+    text-align: center;
+    color: #d4a048;
+    margin-bottom: .4rem;
+    font-size: 1.8rem;
+  }
+  .form-card p.sub {
+    text-align: center;
+    color: #b8a279;
+    margin-bottom: 1.6rem;
+    font-size: .9rem;
+  }
+  .field { margin-bottom: 1.1rem; }
+  .field label { display: block; margin-bottom: .4rem; font-size: .8rem; letter-spacing: .12rem; text-transform: uppercase; color: #b8a279; }
+  .field input {
+    width: 100%;
+    padding: .85rem 1rem;
+    background: #0f0805;
+    border: 1px solid rgba(212,160,72,.3);
+    border-radius: 10px;
+    color: #f3e9d2;
+    font-size: 1rem;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .field input:focus { outline: none; border-color: #d4a048; box-shadow: 0 0 0 3px rgba(212,160,72,.18); }
+  .field .err { color: #ff8a7a; font-size: .8rem; margin-top: .35rem; min-height: 1em; }
+  .form-card .btn-primary { width: 100%; margin-top: .6rem; }
+  .back-link { display: block; text-align: center; margin-top: 1.2rem; color: #b8a279; font-size: .85rem; text-decoration: none; transition: color .2s; }
+  .back-link:hover { color: #d4a048; }
+
+  /* ---------- MENU ---------- */
+  #menu {
+    flex-direction: column;
+    padding: 2.5rem 1.5rem 4rem;
+    background:
+      linear-gradient(rgba(20,10,5,.92), rgba(20,10,5,.96)),
+      url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80') center/cover fixed no-repeat;
+  }
+  /* .menu-header { text-align: center; margin-bottom: 2.5rem; } */
+
+  .menu-header { text-align: center; margin-bottom: 2.5rem; position: relative; }
+  .btn-logout {
+    position: absolute; top: 0; right: 0;
+    background: transparent;
+    color: #d4a048;
+    border: 1px solid rgba(212,160,72,.5);
+    padding: .55rem 1.2rem;
+    border-radius: 50px;
+    letter-spacing: .12rem;
+    text-transform: uppercase;
+    font-size: .75rem;
+    font-weight: 600;
+    transition: background .25s, color .25s, transform .25s;
+  }
+  .btn-logout:hover { background: #d4a048; color: #1a0f0a; transform: translateY(-2px); }
+  @media (max-width: 600px) {
+    .btn-logout { position: static; margin-bottom: 1.2rem; }
+  }
+
+
+
+
+
+  /* .menu-header .brand { justify-content: center; }
+  .menu-header h2 { font-family: Georgia, serif; font-size: clamp(2rem, 4.5vw, 3rem); color: #f8edd3; }
+  .menu-header h2 span { color: #d4a048; font-style: italic; }
+  .menu-header .welcome { color: #b8a279; margin-top: .6rem; font-size: .95rem; } */
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.6rem;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .card {
+    background: linear-gradient(180deg, #2a1810, #1a0f0a);
+    border: 1px solid rgba(212,160,72,.18);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212,160,72,.6);
+    box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(212,160,72,.2);
+  }
+  .card .img-wrap { overflow: hidden; aspect-ratio: 4/3; }
+  .card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s ease;
+  }
+  .card:hover img { transform: scale(1.08); }
+  .card-body { padding: 1.2rem 1.3rem 1.5rem; }
+  .card h3 { font-family: Georgia, serif; color: #d4a048; font-size: 1.3rem; margin-bottom: .5rem; }
+  .card p { color: #d8c8a8; font-size: .92rem; line-height: 1.55; }
+
+  @media (max-width: 480px) {
+    .form-card { padding: 1.8rem 1.4rem; }
+    .hero-title { letter-spacing: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- LANDING -->
+  <section id="landing" class="page active">
+    <div class="brand">★ 1998-yildan buyon ★</div>
+    <h1 class="hero-title">Aurora<span>&amp;</span> Bistro</h1>
+    <p class="hero-desc">
+    Sham yorug‘ida yoritilgan oshxona, unda sekin pishirilgan an’analar zamonaviy olov bilan uyg‘unlashadi.
+    Qo‘l bilan tanlab olingan mahsulotlar, ko‘mirning iliq tafti va har bir taom ortidagi hikoyalar.
+    Bizning stolimizdan o‘rningizni band qiling.
+    </p>
+    <button class="btn-primary" onclick="goTo('register')">Joy band qilish</button>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register" class="page">
+    <div class="form-card">
+      <h2>O‘rningizni band qiling</h2>
+      <p class="sub">Joy band qilish uchun ro‘yxatdan o‘ting</p>
+      <form id="regForm" novalidate>
+        <div class="field">
+          <label for="name">To‘liq ism</label>
+          <input type="text" id="name" placeholder="John Doe" />
+          <div class="err" id="errName"></div>
+        </div>
+        <div class="field">
+          <label for="contact">Telefon yoki email</label>
+          <input type="text" id="contact" placeholder="you@example.com or 555-123-4567" />
+          <div class="err" id="errContact"></div>
+        </div>
+        <div class="field">
+          <label for="password">Parol</label>
+          <input type="password" id="password" placeholder="At least 6 chars, letters + numbers" />
+          <div class="err" id="errPassword"></div>
+        </div>
+        <button type="submit" class="btn-primary">Ro‘yxatdan o‘tish</button>
+      </form>
+      <a class="back-link" href="#" onclick="goTo('landing'); return false;">← Bosh sahifaga qaytish</a>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="page">
+    <div class="menu-header">
+      
+      <button class="btn-logout" onclick="logout()">Logout</button>
+      <div class="brand">Bizning menyu</div>
+      <h2>Olov va Qalb bilan yaratilgan <span>Olov &amp; Qalb</span></h2>
+      <p class="welcome" id="welcomeMsg">Xush kelibsiz — bugungi menyuni ko‘ring.</p>
+    </div>
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+<script>
+  // ---------- Navigation ----------
+  const STORAGE_KEY = 'saffron_user';
+
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+
+
+    function showMenuFor(name) {
+    document.getElementById('welcomeMsg').textContent = `Welcome, ${name.split(' ')[0]} — explore tonight's selection.`;
+    goTo('menu');
+  }
+  function logout() {
+    localStorage.removeItem(STORAGE_KEY);
+    document.getElementById('regForm').reset();
+    ['errName','errContact','errPassword'].forEach(id => document.getElementById(id).textContent = '');
+    goTo('landing');
+  }
+  // Auto-login if a user is already registered
+  (function autoLogin() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && saved.name) showMenuFor(saved.name);
+    } catch (_) {}
+  })();
+
+
+
+
+  // ---------- Validation ----------
+  const form = document.getElementById('regForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    const password = document.getElementById('password').value;
+
+    let ok = true;
+    const setErr = (id, msg) => { document.getElementById(id).textContent = msg; if (msg) ok = false; };
+    setErr('errName', ''); setErr('errContact', ''); setErr('errPassword', '');
+
+    if (!/^[A-Za-z\s]{2,}$/.test(name)) setErr('errName', 'Name must contain only letters (2+ characters).');
+
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    const isPhone = /^[+]?[\d\s\-()]{7,}$/.test(contact);
+    if (!isEmail && !isPhone) setErr('errContact', 'Enter a valid email or phone number.');
+
+    if (password.length < 6 || !/[A-Za-z]/.test(password) || !/\d/.test(password))
+      setErr('errPassword', 'Password must be 6+ chars and include letters and numbers.');
+
+    if (ok) {
+      document.getElementById('welcomeMsg').textContent = `Xush kelibsiz, ${name.split(' ')[0]} — bugungi menyuni kashf eting.`;
+      goTo('menu');
+
+      //       localStorage.setItem(STORAGE_KEY, JSON.stringify({ name, contact }));
+      // showMenuFor(name);
+    }
+  });
+
+
+
+  // ---------- Menu Items ----------
+  const items = [
+    { name: 'Safranli risotto', desc: 'Kremli arborio guruchi Eron safroni bilan boyitilgan, ustiga esa eskirgan parmesan pishlog‘i va jigarrang sariyog‘ qo‘shib yakunlangan.', img: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Mol gosht steyki', desc: '28 kun davomida yetiltirilgan ribeye mol go‘shti eman yog‘ochida qovurib pishirilgan.', img:  'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Truffleli pasta', desc: 'Qora truffle qaymog‘i, yovvoyi qo‘ziqorinlar va pecorino bilan qo‘lda kesilgan tuxumli pasta.', img: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Dudlangan losos tartari', desc: 'Uyda tuzlangan losos, kapers, ukrop va limonli qaymoq bilan qovurilgan sourdough non ustida', img: 'https://images.unsplash.com/photo-1565299543923-37dd37887442?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Sekin pishirilgan qo‘y go‘shti', desc: 'O‘rik va ziravorli sousda sekin dimlangan qo‘y go‘shti, xushbo‘y kuskus ustida tortiladi..', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Eritilgan shokoladli desert', desc: 'Ichida suyuq shokoladli issiq desert, vanil muzqaymoq va oltin yaproq bilan.', img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80' }
+  ];
+
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = items.map(i => `
+    <article class="card">
+      <div class="img-wrap"><img src="${i.img}" alt="${i.name}" loading="lazy" /></div>
+      <div class="card-body">
+        <h3>${i.name}</h3>
+        <p>${i.desc}</p>
+      </div>
+    </article>
+  `).join('');
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

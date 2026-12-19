@@ -1,0 +1,131 @@
+/* <!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Auth</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4facfe;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00c6ff;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Dashboard</h1>
+
+<button onclick="openLogin()">Tizimga kirish</button>
+
+<div id="auth" style="display:none;">
+
+  <h3>Ro‘yxatdan o‘tish</h3>
+
+  <input type="text" id="name" placeholder="Ism">
+  <input type="number" id="age" placeholder="Yosh">
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Parol">
+
+  <button onclick="signup()">Sign Up</button>
+
+  <h3>Login</h3>
+
+  <input type="email" id="loginEmail" placeholder="Email">
+  <input type="password" id="loginPassword" placeholder="Parol">
+
+  <button onclick="login()">Login</button>
+
+</div>
+
+</div>
+
+<script>
+function openLogin() {
+  document.getElementById("auth").style.display = "block";
+}
+
+function signup() {
+  const name = document.getElementById("name").value;
+  const age = document.getElementById("age").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const nameRegex = /^[A-Za-z]+$/;
+
+  if (!nameRegex.test(name)) {
+    alert("Ism faqat harflardan iborat bo‘lishi kerak");
+    return;
+  }
+
+  if (age < 18 || age > 30) {
+    alert("Yosh 18-30 oralig‘ida bo‘lishi kerak");
+    return;
+  }
+
+  const user = { name, age, email, password };
+  localStorage.setItem("user", JSON.stringify(user));
+
+  alert("Ro‘yxatdan o‘tish muvaffaqiyatli!");
+}
+
+function login() {
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const savedUser = JSON.parse(localStorage.getItem("user"));
+
+  if (!savedUser) {
+    alert("Avval ro‘yxatdan o‘ting!");
+    return;
+  }
+
+  if (email === savedUser.email && password === savedUser.password) {
+    document.body.innerHTML = "<h1>Xush kelibsiz, " + savedUser.name + "</h1>";
+  } else {
+    alert("Login yoki parol noto‘g‘ri");
+  }
+}
+</script>
+
+</body>
+</html> */
